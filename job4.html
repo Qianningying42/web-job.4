@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>原创小说交流会 · Writer’s Salon</title>
+    <style>
+        /* 页面整体：背景渐变 + 居中布局（用 text-align 和 inline-block，不用 margin/padding/border） */
+        body {
+            font-family: "宋体", Arial, sans-serif;
+            background: linear-gradient(160deg,#B5ACC9,#FDE8ED);
+            color: #f5eff4;
+            text-align: center;
+        }
+
+        /* 主内容“卡片”区域，用 box-shadow 制造层次感，不用 border/padding/margin */
+        .page {
+            display: inline-block;
+            background-color: #F0E8FF;
+            box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+            text-align: left;
+            max-width: 720px;
+        }
+
+        /* 群组选择器：统一标题的颜色与字间距 */
+        h1, h2, h3, h4, h5, h6 {
+            color: #42169a;
+            letter-spacing: 1px;
+        }
+
+        /* 类选择器：居中与右对齐 */
+        .center {
+            text-align: center;
+            font-size:110%
+        }
+
+        .right {
+            text-align: right;
+            font-size: 90%
+        }
+
+        /* 只作用在 p 标签、id 为 intro */
+        /* 说明：p#intro 只匹配 <p id="intro">，不会影响 <h2 id="intro"> */
+        p#intro {
+            font-size: 150%;
+            font-weight: bold;
+            color: #8569b2;
+        }
+
+        /* 活动介绍的普通段落：通过行高与字间距来增强视觉舒适度（不用 padding/margin） */
+        .intro-text {
+            line-height: 1.7;
+            letter-spacing: 0.5px;
+            color:#8766b4
+        }
+
+        /* 表格所在区域标题 */
+        .section-title {
+            text-align: center;
+        }
+
+        /* 表格基础样式：用背景色和行高区分层次，不用 border/padding/margin */
+        table {
+            width: 100%;
+            background-color: #8569b2;
+            font-size: 90%;
+        }
+
+        th {
+            background-color: #463257;
+            font-weight: bold;
+            text-align: left;
+            line-height: 2.2;
+        }
+
+        td {
+            line-height: 2.0;
+        }
+
+        /* 斑马纹行效果，让表格更易读 */
+        table tr:nth-child(even) {
+            background-color: #ab66da;
+        }
+
+        /* 鼠标移入整行高亮显示 */
+        table tr:hover {
+            background-color: #7750af;
+        }
+
+        /* 后代选择器：div 里的 table 里的 a
+           只突出显示报名名单中的名字链接，不影响其他链接 */
+        div table a {
+            font-weight: bold;
+            font-size: 110%;
+            color: #442672;
+        }
+
+        /* 全局链接伪类样式 */
+        a:link {
+            color: #0a0a0a;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #7a7b52;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #e36a4c;
+            text-decoration: underline;
+        }
+
+        a:active {
+            color: #3c4f9f;
+            text-decoration: underline;
+        }
+
+        /* 带类名的链接：重点与次要链接 */
+        a.red:link {
+            color: #000000;
+        }
+
+        a.red:active {
+            color: #3046a1;
+        }
+
+        a.blue:link {
+            color: #4b7f60;
+        }
+
+        a.blue:active {
+            color: #a53aa4;
+        }
+
+        /* 段落首字放大 + 特别颜色，营造杂志风排版感 */
+        p::first-letter {
+            font-size: 180%;
+            color: #442672;
+        }
+
+        /* div 的第一行高亮
+           底部公告区的第一行会格外醒目，其他 div 第一行也会略微强调 */
+        div::first-line {
+            color: #442672;
+            font-weight: bold;
+        }
+
+        /* 底部公告文字略小，让层次更清晰 */
+        .notice {
+            font-size: 90%;
+            line-height: 1.6;
+            color:#3a0c4d
+        }
+
+        /* 小分隔线：用背景渐变模拟，无 border */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, rgba(91,70,54,0), rgba(91,70,54,0.6), rgba(91,70,54,0));
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+
+        <!-- 顶部标题区 -->
+        <h1 class="center">原创小说交流会 · Writer’s Salon</h1>
+
+        <div class="divider"></div><br>
+
+        <!-- 活动介绍区 -->
+        <div>
+            <!-- 这个 h2 使用 id="intro"，但样式只写了 p#intro，所以它显示为普通 h2 -->
+            <h2 id="intro" class="center">本周主题：不赶进度、不追流量</h2>
+
+            <p class="intro-text right">
+                本周三晚七点，在文言大厦643室，期待与您的相遇，我们在此相约，不见不散哟！！！。
+            </p>
+
+            <p class="intro-text center">
+                活动现场准备了甜品和咖啡，带来由您创作的符合本次交流会的一本书籍，与大家一同分享交流。
+            </p>
+
+            <!-- 这个 p 使用 id="intro"，会被 p#intro 高亮处理 -->
+            <p id="intro">
+                本次交流席位有限，报名成功后以短信确认为准，请务必留下可联系的手机号。
+            </p>
+        </div>
+
+        <br><div class="divider"></div><br>
+
+        <!-- 活动报名情况表格区 -->
+        <div>
+            <h3 class="section-title">活动报名名单</h3>
+
+            <table>
+                <tr>
+                    <th>编号</th>
+                    <th>姓名</th>
+                    <th>联系方式</th>
+                    <th>报名状态</th>
+                    <th>作品类型</th>
+
+                </tr>
+                <tr>
+                    <td>01</td>
+                    <td><a href="https://example.com/person1">ShadowInk</a></td>
+                    <td>116****6249</td>
+                    <td>已确认席位</td>
+                    <td>凄美</td>
+                </tr>
+                <tr>
+                    <td>02</td>
+                    <td><a href="https://example.com/person2">乔尼亚</a></td>
+                    <td>156****0922</td>
+                    <td>待确认</td>
+                    <td>悬疑</td>
+                </tr>
+                <tr>
+                    <td>03</td>
+                    <td>Jack</td>
+                    <td>193****0823</td>
+                    <td>候补名单</td>
+                    <td>奇幻</td>
+                </tr>
+            </table>
+        </div>
+
+        <br><div class="divider"></div><br>
+
+        <!-- 页面链接区：这里的链接样式不会被 div table a 放大字号，因为不在 table 里 -->
+        <div class="center">
+            <p>
+                <a class="red" href="https://hongchenwusdnu.github.io/bookstore/job4.html">往期创作书籍</a><br>
+                <a class="blue" href=" https://qianningying42.github.io/job3/">在线咨询活动详情</a>
+            </p>
+        </div>
+
+        <br><div class="divider"></div><br>
+
+        <!-- 底部公告区：第一行被 div::first-line 强调 -->
+        <div class="notice">
+            城市书店地址：华兴路666号，地铁二号线“文言大厦站”A向左转，步行150米，可见文言大厦。<br>
+            营业时间：工作日 10:00 - 21:00，周末与节假日 9:30 - 22:00。<br>
+            联系电话666-999-111-222
+        </div>
+
+        <br>
+
+    </div>
+
+</body>
+</html>
